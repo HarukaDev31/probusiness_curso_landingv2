@@ -11,15 +11,12 @@ export const leadFormConfig = {
 export type LeadFormValues = {
   nombre: string;
   whatsapp: string;
-  email: string;
-  experiencia_importando: string;
 };
 
 export type LeadFormField = keyof LeadFormValues;
 
 export type LeadFormErrors = Partial<Record<LeadFormField, string>>;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
 const NOMBRE_RE = /^[a-zA-ZÀ-ÿñÑ]+(?:[ '-][a-zA-ZÀ-ÿñÑ]+)*$/;
 
 export function normalizeWhatsapp(value: string): string {
@@ -54,17 +51,6 @@ export function validateLeadForm(values: LeadFormValues): LeadFormErrors {
     errors.whatsapp = 'Ingresa un WhatsApp peruano válido de 9 dígitos.';
   }
 
-  const email = values.email.trim();
-  if (!email) {
-    errors.email = 'Ingresa tu correo electrónico.';
-  } else if (!EMAIL_RE.test(email)) {
-    errors.email = 'Ingresa un correo electrónico válido.';
-  }
-
-  if (!['si', 'no', 'poca'].includes(values.experiencia_importando)) {
-    errors.experiencia_importando = 'Selecciona una opción.';
-  }
-
   return errors;
 }
 
@@ -81,8 +67,7 @@ export async function submitLeadForm(values: LeadFormValues): Promise<Response> 
     body: JSON.stringify({
       nombre: values.nombre.trim(),
       whatsapp: normalizeWhatsapp(values.whatsapp),
-      email: values.email.trim(),
-      experiencia_importando: values.experiencia_importando,
+      // CFG-26-0061: sin correo ni experiencia importando.
       codigo_campana: campaignCode,
       form_source: 'landing_curso_v2',
     }),
