@@ -20,13 +20,6 @@ const fields = [
     type: 'tel' as const,
     placeholder: '999 999 999',
   },
-  {
-    id: 'email',
-    name: 'email',
-    label: 'Correo electrónico',
-    type: 'email' as const,
-    placeholder: 'jgutierrezl@example.com',
-  },
 ];
 ---
 
@@ -91,24 +84,6 @@ const fields = [
             </div>
           ))
         }
-
-        <div class="contact-field" data-field="experiencia_importando">
-          <label for="experiencia">¿Tienes experiencia importando?</label>
-          <div class="contact-field__select">
-            <select id="experiencia" name="experiencia_importando" required>
-              <option value="" disabled selected>Selecciona una opción</option>
-              <option value="si">Sí, tengo experiencia</option>
-              <option value="no">No, soy principiante</option>
-              <option value="poca">Tengo poca experiencia</option>
-            </select>
-            <img
-              src={asset('/images/sections/13-contact/chevron-select.svg')}
-              alt=""
-              aria-hidden="true"
-            />
-          </div>
-          <p class="contact-field__error hidden" id="experiencia-error" role="alert"></p>
-        </div>
 
         <button type="submit" class="contact-panel__submit" id="contact-submit">
           Inscribirme ahora
@@ -655,9 +630,7 @@ const fields = [
 
   function setFieldError(fieldName, message) {
     const field = form?.querySelector(`[data-field="${fieldName}"]`);
-    const errorEl = document.getElementById(
-      fieldName === 'experiencia_importando' ? 'experiencia-error' : `${fieldName}-error`,
-    );
+    const errorEl = document.getElementById(`${fieldName}-error`);
     const control = field?.querySelector('input, select');
 
     if (!(field instanceof HTMLElement) || !(errorEl instanceof HTMLElement)) return;
@@ -676,7 +649,7 @@ const fields = [
   }
 
   function clearFieldErrors() {
-    ['nombre', 'whatsapp', 'email', 'experiencia_importando'].forEach((field) =>
+    ['nombre', 'whatsapp'].forEach((field) =>
       setFieldError(field, ''),
     );
   }
@@ -686,8 +659,6 @@ const fields = [
       return {
         nombre: '',
         whatsapp: '',
-        email: '',
-        experiencia_importando: '',
       };
     }
 
@@ -695,8 +666,6 @@ const fields = [
     return {
       nombre: String(formData.get('nombre') ?? ''),
       whatsapp: String(formData.get('whatsapp') ?? ''),
-      email: String(formData.get('email') ?? ''),
-      experiencia_importando: String(formData.get('experiencia_importando') ?? ''),
     };
   }
 
@@ -743,8 +712,6 @@ const fields = [
       const response = await submitLeadForm({
         nombre: values.nombre.trim(),
         whatsapp: values.whatsapp,
-        email: values.email.trim(),
-        experiencia_importando: values.experiencia_importando,
       });
 
       const data = await response.json().catch(() => ({}));
